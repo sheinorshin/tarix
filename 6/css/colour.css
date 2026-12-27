@@ -1,8 +1,7 @@
 :root{--bg0:#faf1e4;--bg:#f0ddc5;--sec:#e3c8a8;--paper:#fdf5e8;--line:#d6b894;--tint:#f1dcc3;--wood:#96441d;--wood2:#713417;--edge:#5d2a12;--deep:#43200f;--hd:#43200f;--tone:#e2c7b3;--on:#fffdf9;--ochre:#1c7a7e;--ink:#331a0e;--ink2:#6b4631;--ok:#3f6420;--okb:#e6ecc9;--no:#a3123f;--nob:#fbe1e6;--sh:67,32,15}
 .dark{--bg0:#2b1b12;--bg:#1f120b;--sec:#3c291d;--ink:#ede6e0;--ink2:#c1b0a2;--paper:#322116;--line:#4d3627;--tint:#442f22;--wood:#eda476;--wood2:#f2bf9f;--edge:#b4663c;--deep:#140c07;--hd:#f2ece4;--tone:#6d4934;--on:#160d08;--ochre:#6cc3c2;--ok:#b4d29a;--okb:#373d1f;--no:#f59ab0;--nob:#531f27;--sh:0,0,0}
 /* ---------- the five new sites: levels of one hue. Header and footer deep, page light, bands darker, cards lifted. Shadows carry the hue, never grey ---------- */
-body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{background:linear-gradient(var(--bg0),transparent 34rem)}
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(var(--bg0),transparent 34rem) var(--bg)}
 h1,h2,h3{color:var(--hd)}
 /* header */
 #top{background:var(--deep);box-shadow:0 1px 0 rgba(var(--sh),.5),0 6px 18px -10px rgba(var(--sh),.7)}#top .bar{padding-top:.65rem;padding-bottom:.65rem}
@@ -43,3 +42,48 @@ ol.tl{margin-left:-1.100rem;margin-right:-1.100rem;border-radius:0;padding:1.700
 /* clay: soft corners; icons pressed in, with one light lower edge */
 .btn{border-radius:.85rem}.i{filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}.btn .i,.row>.i:first-child,.si .i,#tabs .tm .i,.nt .i{filter:none}
 .sec a>.i,.row>.i:last-child,.weak a>.i:last-child{color:var(--wood)}
+/* ---------- the moving picture: a band on the opening page (on a phone also above the footer), two sides on a wide window ---------- */
+.sc{overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;contain:strict;background:linear-gradient(var(--sky0),var(--sky1))}
+.st,.l,.l>svg{position:absolute;display:block}
+.st{--u:1px;left:0;bottom:0;width:100%;height:100%}.sc-b .st{left:50%;width:calc(var(--u)*1600);height:calc(var(--u)*360);margin-left:calc(var(--u)*-800)}
+.sc-l .st,.sc-r .st{width:calc(var(--u)*360);height:calc(var(--u)*900)}.sc-r .st{left:auto;right:0}
+.l{left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));transform-origin:50% 100%}.l>svg{inset:0;width:100%;height:100%;overflow:visible}
+.sc-b{position:relative;flex:none;height:clamp(9.400rem,17vw,17rem);width:100%}
+.sc-b.end{margin-top:auto;height:clamp(8rem,17vw,11rem);z-index:0;background:linear-gradient(transparent,var(--sky1) 70%);-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}.sc-b.end+.rl{margin-top:0}
+.gate .hero,.sc-b+main .hero{padding-top:.4rem}
+/* the sides stand still while the page scrolls and fade towards the text */
+.sc-l,.sc-r{position:fixed;bottom:0;top:0;width:min(calc(50vw - 28rem),30rem);background:none;-webkit-mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(90deg,#000 40%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sc-l{left:0}.sc-r{right:0;-webkit-mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(270deg,#000 40%,transparent);mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(270deg,#000 40%,transparent)}
+.sc-t .sc-l{width:min(calc(50vw - 21.500rem),32rem)}.sc-t .sc-r{width:min(calc(50vw - 21.500rem),32rem);top:22rem;-webkit-mask-image:linear-gradient(transparent,#000 40%),linear-gradient(270deg,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%),linear-gradient(270deg,#000 40%,transparent)}
+#top,#app,#rpage,.rl,footer.contact{position:relative}
+.far *,.hold .sc *{animation-play-state:paused!important}
+/* the contacts begin below the window, so the ground line of the sides is never cut off */
+@media(min-width:1240px){#app{min-height:calc(100vh - 4rem)}.slim #app{min-height:calc(100vh - var(--over,0px))}.sc-b+#app,.gate#app{min-height:0}}
+/* on a phone the picture stands on the bar with the buttons (scene.js), the contacts follow below */
+@media(max-width:760px){.sc-b{height:9.200rem}.sc-b.end{height:11rem}
+.test .in{padding-bottom:1rem}.slim .rl{display:none}}
+/* 6: late sun over the Silk Road. Day and night have their own tones, a..z from far to near */
+:root{--sky0:#f8e6c9;--sky1:#f3bd86;
+--s6-s:#e2713c;--s6-s2:#f0a56c;--s6-x:#fbeed8;--s6-a:#e7b189;--s6-a2:#dea27a;--s6-b:#d99a6c;--s6-c:#cf8a5c;--s6-c2:#ba7248;
+--s6-d:#c47645;--s6-e:#a3562e;--s6-f:#d68b57;--s6-g:#ab5c33;--s6-h:#6a2d15;--s6-f2:#eab27f;--s6-w:#6a2d15;--s6-h2:#8a4422;--s6-j2:#8a4422;
+--s6-t:#2f8f90;--s6-u:#6dbab3;--s6-v:#1a666b;--s6-i:#eab47c;--s6-j:#d79a62;--s6-k:#b8683a;--s6-l:#8a4322;
+--s6-m:#6b3419;--s6-n:#46200f;--s6-o:#8d4c29;--s6-r:#b23c22;--s6-p:#efc27a;--s6-y:#7d7a3e;--s6-z:#5f612f;--s6-q:#c3a58a;--s6-q2:#9f8069}
+.dark{--sky0:#17100c;--sky1:#4a2d1f;
+--s6-s:#f3e3c3;--s6-s2:#3d2a20;--s6-x:#38271e;--s6-a:#35231a;--s6-a2:#2f1f17;--s6-b:#2b1b20;--s6-c:#3b241f;--s6-c2:#2f1c19;
+--s6-d:#4d2d20;--s6-e:#351d16;--s6-f:#5e3826;--s6-g:#3f2318;--s6-h:#e08d3c;--s6-f2:#7d4f35;--s6-w:#f6bb62;--s6-h2:#f3b45c;--s6-j2:#52301f;
+--s6-t:#1f5f66;--s6-u:#4a959a;--s6-v:#123e45;--s6-i:#4a2e22;--s6-j:#3d241b;--s6-k:#2a1710;--s6-l:#1a0e09;
+--s6-m:#1c0f0a;--s6-n:#120906;--s6-o:#3a2216;--s6-r:#7d2f1e;--s6-p:#a97a42;--s6-y:#2f3420;--s6-z:#23281a;--s6-q:#6d584b;--s6-q2:#483830}
+/* next to the text: closer tones */
+.sc-l,.sc-r{--s6-s:#ec9a68;--s6-s2:#f4c79c;--s6-y:#9c9460;--s6-z:#837f4e;--s6-m:#8a5636;--s6-l:#96603c;--s6-t:#4d9c9a;--s6-v:#357c7f;--s6-d:#cc8557}
+.dark .sc-l,.dark .sc-r{--s6-s:#cdbb9a;--s6-y:#30341f;--s6-z:#272b1b;--s6-m:#150c08;--s6-l:#150c08;--s6-t:#1d555b;--s6-v:#143f45;--s6-d:#432a1e;--s6-h2:#c98f49}
+.s6-ni{opacity:0}.dark .s6-ni{opacity:1}.dark .s6-da{opacity:0}
+.s6-go{animation:s6-go 97s linear -40.5s infinite}@keyframes s6-go{0%{transform:translateX(calc(var(--u)*-870))}100%{transform:translateX(calc(var(--u)*1210))}}
+.s6-g{transform-origin:50% 8%;animation:s6-g 2.4s infinite}@keyframes s6-g{0%{transform:rotate(-13deg);animation-timing-function:linear}50%{transform:rotate(13deg);animation-timing-function:ease-in}75%{transform:translateY(calc(var(--u)*-3)) rotate(0);animation-timing-function:ease-out}100%{transform:rotate(-13deg)}}
+.s6-bo{animation:s6-bo 2.4s ease-in-out infinite}@keyframes s6-bo{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.7deg) translateY(calc(var(--u)*1.2))}}
+.s6-sw{animation:s6-sw 7s ease-in-out infinite}@keyframes s6-sw{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.5deg)}}
+.s6-dr{animation:s6-dr 90s ease-in-out infinite}@keyframes s6-dr{0%,100%{transform:translateX(calc(var(--u)*-60))}50%{transform:translateX(calc(var(--u)*70))}}
+.s6-fl{animation:s6-fl 74s linear -26s infinite}@keyframes s6-fl{0%{transform:translate(calc(var(--u)*700),calc(var(--u)*12))}100%{transform:translate(calc(var(--u)*-1100),calc(var(--u)*-10))}}
+.s6-or{transform-origin:50% 50%;animation:s6-or 30s linear infinite}@keyframes s6-or{to{transform:rotate(-360deg)}}
+.s6-br{transform-origin:50% 50%;animation:s6-br 9s ease-in-out infinite}@keyframes s6-br{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.s6-fa{animation:s6-fa 110s linear -50s infinite}@keyframes s6-fa{0%{transform:translateX(calc(var(--u)*-230))}100%{transform:translateX(calc(var(--u)*280))}}
+.s6-sk{transform-origin:50% 0;animation:s6-sk 1.9s ease-in-out infinite}@keyframes s6-sk{0%,100%{transform:skewX(-13deg)}50%{transform:skewX(13deg)}}

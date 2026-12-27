@@ -1,8 +1,7 @@
 :root{--bg0:#eef4eb;--bg:#d6e4d6;--sec:#bdd2c0;--paper:#f4faf2;--line:#a9c3ae;--tint:#d6e6d8;--wood:#24603f;--wood2:#1c4a31;--edge:#163c27;--deep:#12301f;--hd:#12301f;--tone:#bed2c3;--on:#fffdf9;--ochre:#a56a1f;--ink:#11261a;--ink2:#3f5a4a;--ok:#2d6a35;--okb:#d9eed0;--no:#a03325;--nob:#f9e2da;--sh:18,48,31}
 .dark{--bg0:#142119;--bg:#0b1710;--sec:#203026;--ink:#e6e8e3;--ink2:#acb6ac;--paper:#19271e;--line:#2c3f33;--tint:#26382d;--wood:#93cfa9;--wood2:#b3ddc3;--edge:#4b8764;--deep:#070f0a;--hd:#edede7;--tone:#3f5d4a;--on:#08100b;--ochre:#dda35a;--ok:#b4d29a;--okb:#294022;--no:#efa593;--nob:#46291d;--sh:0,0,0}
 /* ---------- the five new sites: levels of one hue. Header and footer deep, page light, bands darker, cards lifted. Shadows carry the hue, never grey ---------- */
-body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{background:linear-gradient(var(--bg0),transparent 34rem)}
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(var(--bg0),transparent 34rem) var(--bg)}
 h1,h2,h3{color:var(--hd)}
 /* header */
 #top{background:var(--deep);box-shadow:0 1px 0 rgba(var(--sh),.5),0 6px 18px -10px rgba(var(--sh),.7)}#top .bar{padding-top:.65rem;padding-bottom:.65rem}
@@ -43,3 +42,49 @@ ol.tl{margin-left:-1.100rem;margin-right:-1.100rem;border-radius:0;padding:1.700
 /* iron: straight corners, one light edge on top, a bronze line under the header */
 #top{border-bottom:3px solid var(--ochre)}.btn:not(.alt){box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 3px 0 var(--edge),0 8px 16px -8px rgba(var(--sh),.55)}
 .btn,.btn.alt,.back,.x,.hd,.tools button,.seg label>span,.fld,.fld input,.cells button,.rpf label span,.rpf textarea,.two2,.two2 button,nav a,.row>.i:first-child,.card>.i,.abc button{border-radius:.25rem}.mode,.row,.sec ul,.opt,.gbox,.card,.fbx,.tg dl,.rpf,.mst p,.weak,.vars label>span,ol.tl{border-radius:.35rem}
+/* ---------- the moving picture: a band on the opening page (on a phone also above the footer), two sides on a wide window ---------- */
+.sc{overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;contain:strict;background:linear-gradient(var(--sky0),var(--sky1))}
+.st,.l,.l>svg{position:absolute;display:block}
+.st{--u:1px;left:0;bottom:0;width:100%;height:100%}.sc-b .st{left:50%;width:calc(var(--u)*1600);height:calc(var(--u)*360);margin-left:calc(var(--u)*-800)}
+.sc-l .st,.sc-r .st{width:calc(var(--u)*360);height:calc(var(--u)*900)}.sc-r .st{left:auto;right:0}
+.l{left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));transform-origin:50% 100%}.l>svg{inset:0;width:100%;height:100%;overflow:visible}
+.sc-b{position:relative;flex:none;height:clamp(9.400rem,17vw,17rem);width:100%}
+.sc-b.end{margin-top:auto;height:clamp(8rem,17vw,11rem);z-index:0;background:linear-gradient(transparent,var(--sky1) 70%);-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}.sc-b.end+.rl{margin-top:0}
+.gate .hero,.sc-b+main .hero{padding-top:.4rem}
+/* the sides stand still while the page scrolls and fade towards the text */
+.sc-l,.sc-r{position:fixed;bottom:0;top:0;width:min(calc(50vw - 28rem),30rem);background:none;-webkit-mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(90deg,#000 40%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sc-l{left:0}.sc-r{right:0;-webkit-mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(270deg,#000 40%,transparent);mask-image:linear-gradient(transparent 12%,#000 48%),linear-gradient(270deg,#000 40%,transparent)}
+.sc-t .sc-l{width:min(calc(50vw - 21.500rem),32rem)}.sc-t .sc-r{width:min(calc(50vw - 21.500rem),32rem);top:22rem;-webkit-mask-image:linear-gradient(transparent,#000 40%),linear-gradient(270deg,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%),linear-gradient(270deg,#000 40%,transparent)}
+#top,#app,#rpage,.rl,footer.contact{position:relative}
+.far *,.hold .sc *{animation-play-state:paused!important}
+/* the contacts begin below the window, so the ground line of the sides is never cut off */
+@media(min-width:1240px){#app{min-height:calc(100vh - 4rem)}.slim #app{min-height:calc(100vh - var(--over,0px))}.sc-b+#app,.gate#app{min-height:0}}
+/* on a phone the picture stands on the bar with the buttons (scene.js), the contacts follow below */
+@media(max-width:760px){.sc-b{height:9.200rem}.sc-b.end{height:11rem}
+.test .in{padding-bottom:1rem}.slim .rl{display:none}}
+:root{--sky0:#cfe2df;--sky1:#eaedd8;--s7-su:#fbf3d6;--s7-mn:transparent;--s7-st:transparent;--s7-cl:#f3f3e2;
+--s7-m1:#b3cfca;--s7-m2:#94b8b4;--s7-sn:#f0f5ec;--s7-h1:#8fb7a0;--s7-h2:#76a57d;--s7-rv:#d3e6df;--s7-h3:#558c5b;--s7-l3:#6b9d63;--s7-h4:#2f6a44;--s7-h5:#1c4a31;--s7-h6:#255c3b;--s7-sd:rgba(16,48,30,.22);
+--s7-g1:#255c3b;--s7-g2:#b9b98a;--s7-g3:#ece4c3;
+--s7-y1:#f5eedd;--s7-y2:#d8ccb2;--s7-y3:#b09f7f;--s7-y4:#6d6248;--s7-z1:#e4e6d3;--s7-z2:#c2cbb5;--s7-b1:#8c3f24;--s7-b2:#d29a45;--s7-b3:#6b431f;--s7-dr:#33251a;
+--s7-ba:#7c4526;--s7-bad:#5c301b;--s7-bam:#2a1a12;--s7-du:#c08f51;--s7-dud:#9a6c37;--s7-dum:#4b3019;--s7-gr:#dcd5c3;--s7-grd:#b3ab98;--s7-grm:#7d786c;
+--s7-wd:#5a3a20;--s7-ir:#8d9a97;--s7-i2:#5b6a68;--s7-t1:#33251c;--s7-td:#211812;--s7-tl:#5d4736;--s7-f1:#9c4427;--s7-f2:#dba650;--s7-br:#b57a33;--s7-bd:#955f25;--s7-sm:rgba(250,250,240,.75);--s7-ea:#3a2c1f}
+.dark{--sky0:#081414;--sky1:#1d3b37;--s7-su:transparent;--s7-mn:#f1e8c6;--s7-st:#dfe8d6;--s7-cl:#1a322f;
+--s7-m1:#22413f;--s7-m2:#1a3433;--s7-sn:#547672;--s7-h1:#1b3a34;--s7-h2:#17322a;--s7-rv:#3f635c;--s7-h3:#122a20;--s7-l3:#18342a;--s7-h4:#0c2017;--s7-h5:#08160f;--s7-h6:#08160f;--s7-sd:rgba(0,0,0,.3);
+--s7-g1:#143222;--s7-g2:#4d5a44;--s7-g3:#8d9a7e;
+--s7-y1:#7d8a78;--s7-y2:#566559;--s7-y3:#3f4c42;--s7-y4:#e9a94e;--s7-z1:#4f6259;--s7-z2:#3a4c45;--s7-b1:#5b2d1c;--s7-b2:#b98338;--s7-b3:#33241a;--s7-dr:#f4b659;
+--s7-ba:#4a2f20;--s7-bad:#332117;--s7-bam:#140e0a;--s7-du:#7d623c;--s7-dud:#5a4528;--s7-dum:#2a1d11;--s7-gr:#8b9186;--s7-grd:#666d64;--s7-grm:#444a43;
+--s7-wd:#3a2819;--s7-ir:#90a19c;--s7-i2:#5a6b67;--s7-t1:#1c1612;--s7-td:#0f0c0a;--s7-tl:#322821;--s7-f1:#6d3220;--s7-f2:#b0823f;--s7-br:#8a602c;--s7-bd:#6d4a21;--s7-sm:rgba(170,195,182,.4);--s7-ea:#050d0b}
+.s7-side{opacity:.6}.dark .s7-side{opacity:.8}.s7-gr{animation:s7-sway 7s ease-in-out infinite}.s7-tu{transform-origin:50% 4%;animation:s7-tu 7s ease-in-out infinite}.s7-tl{transform-origin:85% 5%;animation:s7-tu 6s ease-in-out infinite}
+.s7-nk{transform-origin:24% 29%;transform:rotate(3deg);animation:s7-nk 26s ease-in-out infinite}.s7-nu{transform-origin:20% 75%;animation:s7-nu 11s ease-in-out infinite}
+.s7-fl{transform-origin:0 50%;animation:s7-fl 5.200s ease-in-out infinite}
+.s7-sm{transform-origin:33% 100%;opacity:.45;animation:s7-sm 12s linear infinite}
+.s7-e1{transform-origin:50% 50%;animation:s7-ro 48s linear infinite}.s7-e2{transform-origin:50% 50%;animation:s7-ro 48s linear infinite reverse}
+.s7-cl{animation:s7-cl 120s linear infinite}
+@keyframes s7-sway{0%,100%{transform:rotate(-1.200deg)}50%{transform:rotate(2deg)}}
+@keyframes s7-tu{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-4deg)}}
+@keyframes s7-nk{0%,40%,100%{transform:rotate(3deg)}12%,28%{transform:rotate(0)}56%,76%{transform:rotate(-34deg)}}
+@keyframes s7-nu{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(4deg)}}
+@keyframes s7-fl{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(6deg)}}
+@keyframes s7-sm{0%{transform:translateY(calc(var(--u)*26)) scale(.5,.6);opacity:0}30%{opacity:.6}100%{transform:translate(calc(var(--u)*14),calc(var(--u)*-34)) scale(1.300,1.150);opacity:0}}
+@keyframes s7-ro{to{transform:rotate(360deg)}}
+@keyframes s7-cl{0%{transform:translateX(calc(var(--u)*-1300))}100%{transform:translateX(calc(var(--u)*1300))}}
